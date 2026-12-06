@@ -15,6 +15,7 @@ Static site of interactive **prompt builders** for educators — ready to deploy
 | Activities | [`builders/activities.html`](builders/activities.html) | Prompts for labs, simulations, discussions, and classroom exercises |
 | Capstone | [`builders/capstone.html`](builders/capstone.html) | Prompts for scoping team or individual capstone projects |
 | Term Project | [`builders/term-project.html`](builders/term-project.html) | Prompts for course term projects, with course presets (e.g. AI 410), milestones, rubric, and backlog |
+| Defense Guide | [`builders/defense.html`](builders/defense.html) | Prompts for an interactive study-and-defend guide for a paper or term project (Q&A, glossary, quizzes), with an AI 410 preset |
 
 ## Local preview
 
