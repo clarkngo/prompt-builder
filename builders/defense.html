@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project Defense Guide Builder — assemble a prompt that turns your paper or term project into an interactive study-and-defend page with plain-language equations, a glossary, tough questions and quizzes." />
+  <title>Defense Guide · Prompt Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+  <style>
+    .note-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .note-box strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--teal);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.45rem 0.85rem;
+    }
+    .check-grid.single { grid-template-columns: 1fr; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+    .check-item input {
+      margin-top: 0.2rem;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+    fieldset { border: none; padding: 0; margin: 0; }
+    textarea.field { width: 100%; min-height: 4.5rem; resize: vertical; font: inherit; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <div class="site-header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-name">Prompt <span>Workshop</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="educator.html">Educator</a>
+        <a href="academic.html">Academic</a>
+        <a href="lesson.html">Lesson</a>
+        <a href="graphics.html">Graphics</a>
+        <a href="cheatsheets.html">Cheatsheets</a>
+        <a href="activities.html">Activities</a>
+        <a href="capstone.html">Capstone</a>
+        <a href="term-project.html">Term Project</a>
+        <a href="defense.html" aria-current="page">Defense Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="builder-shell">
+    <header class="builder-intro">
+      <span class="eyebrow">Presentation &amp; Q&amp;A prep</span>
+      <h1>Project Defense Guide Builder</h1>
+      <p>
+        Build a prompt that turns your paper or term project into a one-page interactive study guide:
+        every symbol named, equations explained in plain words, a glossary, tough interview questions
+        with answers, and dozens of quizzes. Paste it into an AI assistant along with your project files.
+        <a href="https://clarkngo.github.io/garch-market-risk/presentations/defense-guide.html" target="_blank" rel="noopener noreferrer">See an example guide ↗</a>
+      </p>
+    </header>
+
+    <div class="builder-layout">
+      <div class="stack">
+        <details class="details-panel" open>
+          <summary><span class="step-num">1</span> Project <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="details-body">
+            <div>
+              <label class="field-label" for="preset">Preset</label>
+              <select id="preset"></select>
+            </div>
+            <div class="note-box" id="presetNote"></div>
+            <div class="row" style="margin-top:0.85rem;">
+              <div>
+                <label class="field-label" for="projectTitle">Project title</label>
+                <input type="text" id="projectTitle" placeholder="e.g., Study Buddy: a RAG tutor for our course notes" />
+              </div>
+              <div>
+                <label class="field-label" for="courseName">Course</label>
+                <input type="text" id="courseName" placeholder="e.g., AI 410: AI Engineering" />
+              </div>
+            </div>
+            <div class="row" style="margin-top:0.85rem;">
+              <div>
+                <label class="field-label" for="projectType">Project type</label>
+                <select id="projectType">
+                  <option>Research paper</option>
+                  <option>Software / AI application</option>
+                  <option>Data analysis or modeling project</option>
+                  <option>Capstone or thesis</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="defenseFormat">Defense format</label>
+                <select id="defenseFormat">
+                  <option>Recorded presentation plus written Q&amp;A</option>
+                  <option>Live demo with interview-style questions</option>
+                  <option>Oral defense in front of a panel</option>
+                  <option>One-on-one interview with the instructor</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:0.85rem;">
+              <label class="field-label" for="team">Team members and what each one owns <span style="font-weight:500;text-transform:none;letter-spacing:0;">(optional)</span></label>
+              <textarea class="field" id="team" placeholder="e.g., Ana: retrieval and the vector database; Ben: agent loop and guardrails"></textarea>
+            </div>
+            <div style="margin-top:0.85rem;">
+              <label class="field-label" for="summary">The project in a few sentences</label>
+              <textarea class="field" id="summary" placeholder="What problem it solves, what you built or tested, and what you found"></textarea>
+            </div>
+          </div>
+        </details>
+
+        <details class="details-panel" open>
+          <summary><span class="step-num">2</span> Materials You Will Attach <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="details-body">
+            <p class="field-hint">The AI may only use numbers and claims from these. Attach them with the prompt.</p>
+            <div class="check-grid" id="materialsGrid"></div>
+          </div>
+        </details>
+
+        <details class="details-panel" open>
+          <summary><span class="step-num">3</span> Guide Sections <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="details-body">
+            <div class="check-grid single" id="sectionsGrid"></div>
+          </div>
+        </details>
+
+        <details class="details-panel" open>
+          <summary><span class="step-num">4</span> Tough Questions to Prepare For <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="details-body">
+            <div class="check-grid single" id="questionsGrid"></div>
+          </div>
+        </details>
+
+        <details class="details-panel">
+          <summary><span class="step-num">5</span> Quizzes &amp; Style <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="details-body">
+            <div class="row">
+              <div>
+                <label class="field-label" for="quizCount">Mini quiz questions</label>
+                <select id="quizCount">
+                  <option>About 40 (light)</option>
+                  <option selected>About 80 to 100</option>
+                  <option>120 or more (exam prep)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="reader">Reader</label>
+                <select id="reader">
+                  <option selected>Team members who know the project but forgot the theory</option>
+                  <option>Classmates seeing it for the first time</option>
+                  <option>An instructor or panel reviewing the work</option>
+                </select>
+              </div>
+            </div>
+            <fieldset style="margin-top:1rem;">
+              <legend class="field-label">Options</legend>
+              <div class="check-grid single">
+                <label class="check-item"><input type="checkbox" data-group="opt" value="Start long cards and quizzes collapsed and remember which ones are open (localStorage, wrapped in try/catch)" checked />Collapse long sections and remember what is open</label>
+                <label class="check-item"><input type="checkbox" data-group="opt" value="Support light and dark themes using CSS variables" checked />Light and dark themes</label>
+                <label class="check-item"><input type="checkbox" data-group="opt" value="Draw simple inline SVG visuals from the project data where they help an idea land" checked />Inline SVG visuals</label>
+                <label class="check-item"><input type="checkbox" data-group="opt" value="Render the formula sheet with MathJax 3; keep equations on the cards in plain text" />MathJax formula sheet (math-heavy projects)</label>
+                <label class="check-item"><input type="checkbox" data-group="opt" value="Write out who presents which part, with a short script each person can say out loud" checked />Presenter split and short scripts</label>
+              </div>
+            </fieldset>
+          </div>
+        </details>
+
+        <details class="details-panel" open>
+          <summary><span class="step-num">6</span> Target Model <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="details-body">
+            <label class="field-label" for="targetModel">Generate this prompt for</label>
+            <select id="targetModel">
+              <option selected>Claude</option>
+              <option>ChatGPT</option>
+              <option>Gemini</option>
+              <option>MS Copilot</option>
+            </select>
+            <p class="field-hint">Use a model that can write a long HTML file and read attached files.</p>
+          </div>
+        </details>
+      </div>
+
+      <aside class="panel output-panel" aria-labelledby="output-h">
+        <div class="panel-head">
+          <h2 id="output-h">Generated Prompt</h2>
+          <span class="hint">Live preview</span>
+        </div>
+        <div class="panel-body">
+          <div class="stats">
+            <span id="wordCount">0 words</span>
+            <span id="charCount">0 chars</span>
+          </div>
+          <textarea id="promptOutput" class="output-box" readonly aria-label="Generated prompt text"></textarea>
+          <div class="llm-row" style="margin-top:0.85rem;">
+            <select id="llmSelect" aria-label="Open in LLM">
+              <option value="https://claude.ai/new" selected>Claude</option>
+              <option value="https://chatgpt.com/">ChatGPT</option>
+              <option value="https://gemini.google.com/app">Gemini</option>
+              <option value="https://copilot.microsoft.com/">MS Copilot</option>
+            </select>
+            <button type="button" class="btn btn-accent btn-sm" id="openLlmBtn">Open in LLM</button>
+          </div>
+          <div class="output-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copyBtn">Copy</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="downloadBtn">Download .txt</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">Reset</button>
+            <span class="copy-toast" id="copyFlash" role="status">Copied!</span>
+          </div>
+          <p class="required-note">
+            The guide is for your own preparation. Check every number and answer against your project before you rely on it, and follow your course's AI policy.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Prompt Workshop</strong> · project defense guide builder</p>
+    <p style="margin-top:0.4rem;">
+      <a href="educator.html">Educator</a> ·
+      <a href="academic.html">Academic</a> ·
+      <a href="lesson.html">Lesson</a> ·
+      <a href="graphics.html">Graphics</a> ·
+      <a href="cheatsheets.html">Cheatsheets</a> · <a href="activities.html">Activities</a>
+      · <a href="capstone.html">Capstone</a>
+      · <a href="term-project.html">Term Project</a>
+      · <a href="defense.html">Defense Guide</a>
+      · <a href="https://github.com/clarkngo/prompt-builder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </p>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var MATERIALS = [
+      'Final paper or report',
+      'Results files or output tables',
+      'Source code or repository',
+      'Slides and presentation script',
+      'Reference list',
+      'Architecture diagram',
+      'Assignment brief and rubric',
+      'Demo video or screenshots'
+    ];
+
+    var SECTIONS = [
+      { v: 'The project in one minute: 4 to 6 sentences a presenter can say without notes', on: true },
+      { v: 'Big ideas to own: 3 to 5 cards, each going from a plain observation to the technical name to evidence from the project', on: true },
+      { v: 'Feel the system: a small interactive demo or simulator using the project\'s real values', on: false },
+      { v: 'Symbols & terms, dumbed down: a table of every symbol or acronym (symbol, how to say it, name, meaning here), plus explainer cards for the terms people forget', on: true },
+      { v: 'Equations or architecture, step by step: one card per equation or component with an everyday picture, a piece-by-piece recipe, a worked example with real numbers, a visual, and an "Aha:" takeaway', on: true },
+      { v: 'Searchable glossary with category filters: plain meaning, "In our project", and "If asked"', on: true },
+      { v: 'Our numbers, explained: the key results, each followed by "How to read it"', on: true },
+      { v: 'Tough questions: collapsible Q&A with a direct answer, the why, and a quoted "Say:" line', on: true },
+      { v: 'Say this, not that: wording pairs that avoid overclaiming', on: true },
+      { v: 'Formula or design-decision sheet in pipeline order', on: false },
+      { v: 'Who said what: one line per reference saying what it contributed', on: false },
+      { v: 'Flashcard drill drawn from the glossary', on: true },
+      { v: 'Final exam: 15 random questions drawn from every quiz on the page, with a score', on: true }
+    ];
+
+    var QUESTIONS = {
+      general: [
+        'Why this problem, and who actually has it?',
+        'Why this approach over the obvious alternatives?',
+        'How do you know it works? What did you measure, and against what baseline?',
+        'Where does it fail, and what would you change with two more weeks?',
+        'Which part did you personally build, and can you explain it line by line?',
+        'Is any of this new, or did you apply an existing method?',
+        'Where else could this idea apply, and where would it break?'
+      ],
+      research: [
+        'Why this data and time period? Could the result be luck or data snooping?',
+        'Which assumptions does the method make, and do they hold for your data?',
+        'How sensitive are the results to your settings and choices?',
+        'How does your result compare with the papers you cite?'
+      ],
+      app: [
+        'Walk me through one request from the user\'s tap to the answer on screen.',
+        'Why this architecture? What would break first at ten times the users?',
+        'How do you stop the model from making things up, and how did you test it?',
+        'What happens when an external API or the model is slow or down?',
+        'What does one request cost, and how did you keep it down?',
+        'What did the AI scaffold for you, and what did you have to fix or design yourselves?',
+        'How do you handle private data, keys and secrets?'
+      ]
+    };
+
+    var PRESETS = [
+      {
+        id: 'paper',
+        label: 'Research paper (general)',
+        note: 'For a written paper with methods, results and references. Tough questions lean on assumptions, data and evidence.',
+        set: { courseName: '', projectType: 'Research paper', defenseFormat: 'Recorded presentation plus written Q&A' },
+        kind: 'research',
+        extra: ''
+      },
+      {
+        id: 'ai410',
+        label: 'AI 410: AI Engineering (Term Project)',
+        note: 'Interview-style defense of a term project that combines all four Hands-On Skills: an agentic loop with tools, RAG with a vector database, guardrails with async jobs, and a mobile client with push notifications and observability. Graded on synthesis, a working result, the Week 10 live demo, and each person explaining their part.',
+        set: { courseName: 'AI 410: AI Engineering', projectType: 'Software / AI application', defenseFormat: 'Live demo with interview-style questions' },
+        kind: 'app',
+        extra: [
+          'The project combines all four AI 410 Hands-On Skills (HOS). Give each one its own explainer card, a "how ours works" walkthrough, and quiz questions:',
+          '  • HOS 1: Agentic loop with tool calling',
+          '  • HOS 2: Retrieval-augmented generation (RAG) with a vector database',
+          '  • HOS 3: Guardrails / output validation and background (async) jobs',
+          '  • HOS 4: Mobile client with push notifications and observability',
+          'Add an "Integration map" section showing how the four pieces pass data to each other, as a simple diagram.',
+          'Add a tough question for each HOS (e.g., "What happens when retrieval returns nothing relevant?", "Show me a guardrail catching a bad output", "How would you know in production if the agent loops forever?").',
+          'AI-assisted scaffolding is allowed but is not the graded work, so prepare each member to explain the integration and the code they own without the AI.'
+        ].join('\n')
+      },
+      {
+        id: 'capstone',
+        label: 'Capstone or thesis',
+        note: 'A longer project defended in front of a panel. Adds questions on scope, limitations and future work.',
+        set: { courseName: '', projectType: 'Capstone or thesis', defenseFormat: 'Oral defense in front of a panel' },
+        kind: 'research',
+        extra: ''
+      }
+    ];
+
+    var presetSel = document.getElementById('preset');
+    var output = document.getElementById('promptOutput');
+
+    function addChecks(gridId, group, items) {
+      var grid = document.getElementById(gridId);
+      grid.innerHTML = '';
+      items.forEach(function (it) {
+        var label = document.createElement('label');
+        label.className = 'check-item';
+        var input = document.createElement('input');
+        input.type = 'checkbox';
+        input.dataset.group = group;
+        input.value = it.v;
+        input.checked = it.on;
+        input.addEventListener('change', buildPrompt);
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(it.v));
+        grid.appendChild(label);
+      });
+    }
+
+    function checked(group) {
+      return Array.from(document.querySelectorAll('input[data-group="' + group + '"]:checked'))
+        .map(function (i) { return i.value; });
+    }
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function currentPreset() { return PRESETS[Number(presetSel.value)] || PRESETS[0]; }
+
+    function applyPreset() {
+      var p = currentPreset();
+      document.getElementById('presetNote').innerHTML = '<strong>About this preset</strong>' + p.note;
+      Object.keys(p.set).forEach(function (k) { document.getElementById(k).value = p.set[k]; });
+      addChecks('materialsGrid', 'material', MATERIALS.map(function (m) {
+        var on = ['Final paper or report', 'Results files or output tables', 'Source code or repository', 'Reference list'].indexOf(m) >= 0;
+        if (p.kind === 'app') on = ['Source code or repository', 'Architecture diagram', 'Assignment brief and rubric', 'Slides and presentation script', 'Results files or output tables'].indexOf(m) >= 0;
+        return { v: m, on: on };
+      }));
+      addChecks('sectionsGrid', 'section', SECTIONS.map(function (s) {
+        var on = s.on;
+        if (p.kind === 'app' && /Feel the system/.test(s.v)) on = true;
+        if (p.kind === 'research' && /Who said what|Formula/.test(s.v)) on = true;
+        return { v: s.v, on: on };
+      }));
+      var qs = QUESTIONS.general.concat(QUESTIONS[p.kind]);
+      addChecks('questionsGrid', 'question', qs.map(function (q) { return { v: q, on: true }; }));
+      buildPrompt();
+    }
+
+    function updateCounts(text) {
+      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('wordCount').textContent = words + ' words';
+      document.getElementById('charCount').textContent = text.length + ' chars';
+    }
+
+    function buildPrompt() {
+      var p = currentPreset();
+      var title = val('projectTitle') || '[project title]';
+      var L = [];
+      var intro = {
+        Claude: 'You are a patient teacher and a careful frontend engineer.',
+        ChatGPT: 'Act as a patient teacher and a careful frontend engineer.',
+        Gemini: 'You are a patient teacher and a careful frontend engineer.',
+        'MS Copilot': 'Act as a patient teacher and a careful frontend engineer.'
+      }[val('targetModel')];
+      L.push(intro + ' Build a single, self-contained HTML "defense guide" that helps our team understand, present and defend our project in an interview-style Q&A.');
+      L.push('');
+      L.push('PROJECT');
+      L.push('- Title: ' + title);
+      if (val('courseName')) L.push('- Course: ' + val('courseName'));
+      L.push('- Type: ' + val('projectType'));
+      L.push('- Defense format: ' + val('defenseFormat'));
+      if (val('summary')) L.push('- Summary: ' + val('summary'));
+      if (val('team')) L.push('- Team and ownership: ' + val('team'));
+      L.push('- Reader: ' + val('reader'));
+      L.push('');
+      var mats = checked('material');
+      if (mats.length) {
+        L.push('MATERIALS (attached)');
+        mats.forEach(function (m) { L.push('- ' + m); });
+        L.push('');
+      }
+      L.push('TEACHING RULES');
+      L.push('- Story first, math or code last: an everyday picture, then the plain meaning, then our real numbers, then the formula or code. End each card with one "Aha:" sentence.');
+      L.push('- Use only numbers and claims found in the attached materials. If something is missing, write [ASK TEAM] instead of guessing.');
+      L.push('- Never invent citations. If you mention a source that is not in our reference list, label it as outside the paper.');
+      L.push('- Be honest: say what failed or is limited as clearly as what worked, and never claim we invented an existing method.');
+      L.push('- Short sentences and plain words. Define every term and acronym the first time it appears.');
+      L.push('');
+      L.push('SECTIONS (in this order)');
+      checked('section').forEach(function (s, i) { L.push((i + 1) + '. ' + s); });
+      L.push('');
+      if (p.extra) {
+        L.push('COURSE-SPECIFIC REQUIREMENTS');
+        L.push(p.extra);
+        L.push('');
+      }
+      var qs = checked('question');
+      if (qs.length) {
+        L.push('TOUGH QUESTIONS TO ANSWER (adapt them to our project and add any others a reviewer would ask)');
+        qs.forEach(function (q) { L.push('- ' + q); });
+        L.push('');
+      }
+      L.push('QUIZZES');
+      L.push('- ' + val('quizCount') + ' multiple-choice questions in total, 3 to 4 at the end of each section.');
+      L.push('- Store them as data: { q, options[4], answerIndex, why }. Shuffle the options when shown, give instant right/wrong feedback with the one-line "why", a score per quiz, a "Try again" button, and a running tally in the contents rail.');
+      L.push('- Distractors should be plausible, not tricks. The "why" should teach something.');
+      L.push('');
+      L.push('PAGE BUILD');
+      L.push('- One HTML file with inline CSS and JS; no build step; external libraries only from a CDN with a pinned version.');
+      L.push('- A sticky contents rail with numbered sections; a 16px side gutter; no horizontal scroll at 375px wide.');
+      checked('opt').forEach(function (o) { L.push('- ' + o); });
+      L.push('');
+      L.push('BEFORE YOU FINISH');
+      L.push('- List every number you used and the file it came from.');
+      L.push('- List anything marked [ASK TEAM].');
+      L.push('- Check that each quiz has exactly one correct answer.');
+      var text = L.join('\n');
+      output.value = text;
+      updateCounts(text);
+    }
+
+    PRESETS.forEach(function (p, i) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = p.label;
+      presetSel.appendChild(o);
+    });
+
+    function flash() {
+      var f = document.getElementById('copyFlash');
+      f.classList.add('show');
+      setTimeout(function () { f.classList.remove('show'); }, 1800);
+    }
+    function copyPrompt() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(output.value).then(flash).catch(function () {
+          output.select(); document.execCommand('copy'); flash();
+        });
+      } else { output.select(); document.execCommand('copy'); flash(); }
+    }
+    function downloadPrompt() {
+      var url = URL.createObjectURL(new Blob([output.value], { type: 'text/plain' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = 'defense-guide-prompt.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    function resetForm() {
+      ['projectTitle', 'team', 'summary'].forEach(function (id) { document.getElementById(id).value = ''; });
+      document.getElementById('quizCount').selectedIndex = 1;
+      document.getElementById('reader').selectedIndex = 0;
+      document.getElementById('targetModel').selectedIndex = 0;
+      document.querySelectorAll('input[data-group="opt"]').forEach(function (c) {
+        c.checked = !/MathJax/.test(c.value);
+      });
+      applyPreset();
+    }
+
+    presetSel.addEventListener('change', applyPreset);
+    document.querySelectorAll('select, input[type="text"], textarea.field, input[type="checkbox"]').forEach(function (el) {
+      if (el === presetSel) return;
+      el.addEventListener('input', buildPrompt);
+      el.addEventListener('change', buildPrompt);
+    });
+    document.getElementById('copyBtn').addEventListener('click', copyPrompt);
+    document.getElementById('downloadBtn').addEventListener('click', downloadPrompt);
+    document.getElementById('resetBtn').addEventListener('click', resetForm);
+    document.getElementById('openLlmBtn').addEventListener('click', function () {
+      copyPrompt();
+      window.open(document.getElementById('llmSelect').value, '_blank', 'noopener,noreferrer');
+    });
+
+    // Deep-link a preset, e.g. defense.html?preset=ai410
+    var want = new URLSearchParams(location.search).get('preset');
+    var idx = PRESETS.findIndex(function (p) { return p.id === want; });
+    presetSel.value = String(idx >= 0 ? idx : 0);
+    applyPreset();
+  })();
+  </script>
+</body>
+</html>
